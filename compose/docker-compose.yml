@@ -58,9 +58,11 @@ services:
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U transcriber -d transcriber"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+      start_interval: 5s
     extends:
       file: compose/docker-compose.base.yml
       service: base
